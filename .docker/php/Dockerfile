@@ -32,16 +32,25 @@ RUN pecl install imagick && docker-php-ext-enable imagick
 # Composer (pinar na v2)
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
-# Node.js 20 LTS (sem setup_X; repositório "nodistro" da NodeSource)
-RUN apt-get update && apt-get install -y ca-certificates curl gnupg \
+
+# Node.js 26 LTS - NodeSource
+RUN apt-get update && apt-get install -y \
+    ca-certificates \
+    curl \
+    gnupg \
     && mkdir -p /etc/apt/keyrings \
     && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
     | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
-    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main" \
+    && echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_26.x nodistro main" \
     > /etc/apt/sources.list.d/nodesource.list \
-    && apt-get update && apt-get install -y nodejs \
-    && node -v && npm -v \
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
+    && apt-get update \
+    && apt-get install -y nodejs \
+    && npm install -g npm@12.2.3 \
+    && node --version \
+    && npm --version \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
 
 # Setup working directory
 WORKDIR /var/www/
