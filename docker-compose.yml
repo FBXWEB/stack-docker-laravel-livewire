@@ -31,12 +31,11 @@ networks:
   app-network:
 
 volumes:
-  app-data:
-  app-data-mysql84:
+  db-data:
 
 services:
   webserver:
-    image: nginx:1.21.6-alpine
+    image: nginx:1.30.7-alpine
     container_name: ${STACK}_webserver
     restart: unless-stopped
     ports:
@@ -80,7 +79,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
     volumes:
-      - app-data-mysql84:/var/lib/mysql
+      - db-data:/var/lib/mysql
 
     networks:
       - app-network
