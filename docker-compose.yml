@@ -117,15 +117,14 @@ services:
       db:
         condition: service_healthy
 
-  mailhog:
-    image: mailhog/mailhog:latest
-    container_name: ${STACK}_mailhog
-    restart: always
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    container_name: ${STACK}_mailpit
+    restart: unless-stopped
+
     ports:
-      - "${MAILHOG_SMTP}:1025"
-      - "${MAILHOG_UI}:8025"
-    volumes:
-      - ./.docker/mailhog-data:/data
+      - "127.0.0.1:8025:8025"
+
     networks:
       - app-network
 
