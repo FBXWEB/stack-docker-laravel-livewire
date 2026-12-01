@@ -1,6 +1,8 @@
-FROM ruby:2.7
+FROM ruby:3.4-bookworm
 
-RUN gem install ultrahook
+RUN gem install ultrahook -v 1.0.1 --no-document \
+    && command -v ultrahook \
+    && ultrahook --version
 
 COPY start_ultrahook.sh /start_ultrahook.sh
 

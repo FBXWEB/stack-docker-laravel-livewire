@@ -128,13 +128,22 @@ services:
     networks:
       - app-network
 
+
   ultrahook:
     build:
       context: .docker/ultrahook
       dockerfile: Ultrahook
+
     container_name: ${STACK}_ultrahook
     restart: unless-stopped
+
     environment:
-      ULTRAHOOK_API_KEY: "${ULTRAHOOK_API_KEY}" #"2ZH3sMng3gsPBjHvhitS0GJw2W3bbWDL"
+      ULTRAHOOK_API_KEY: ${ULTRAHOOK_API_KEY:-}
+      ULTRAHOOK_SUBDOMAIN: ${ULTRAHOOK_SUBDOMAIN:-webhooks}
+      ULTRAHOOK_TARGET_URL: ${ULTRAHOOK_TARGET_URL:-https://webserver:443}
+
+    depends_on:
+      - webserver
+
     networks:
       - app-network

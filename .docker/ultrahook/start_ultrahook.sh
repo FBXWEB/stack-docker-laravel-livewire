@@ -1,3 +1,10 @@
 #!/bin/bash
-echo "api_key:$ULTRAHOOK_API_KEY" > ~/.ultrahook
-ultrahook -k $ULTRAHOOK_API_KEY asaas https://webserver:443
+
+set -e
+
+: "${ULTRAHOOK_API_KEY:?ULTRAHOOK_API_KEY nao configurada}"
+
+ULTRAHOOK_SUBDOMAIN="${ULTRAHOOK_SUBDOMAIN:-asaas}"
+ULTRAHOOK_TARGET_URL="${ULTRAHOOK_TARGET_URL:-https://webserver:443}"
+
+exec ultrahook "$ULTRAHOOK_SUBDOMAIN" "$ULTRAHOOK_TARGET_URL"

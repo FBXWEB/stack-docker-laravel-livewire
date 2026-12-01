@@ -60,3 +60,5 @@ SSL_KEY_PATH=.docker/php/localhost+2-key.pem
 ## No painel/console do usuário, localize a API Key (geralmente listada no dashboard ou em "Account/Settings").
 ## Copie a chave e cole no seu arquivo de configuração abaixo:
 ULTRAHOOK_API_KEY=ujNzLVYEB8ueHYakWCW3cHOKcAsARmot
+ULTRAHOOK_SUBDOMAIN=asaas
+ULTRAHOOK_TARGET_URL=https://webserver:443
