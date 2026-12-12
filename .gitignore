@@ -25,3 +25,6 @@ Thumbs.db
 /.trashBin
 /.teste
 /.docker/.config-docker
+/developer/html/
+/developer/cache/
+/public/docs
